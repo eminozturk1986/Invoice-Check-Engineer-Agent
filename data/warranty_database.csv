@@ -1,0 +1,6 @@
+part_number,serial_number,description,vendor,install_date,warranty_expiry,warranty_hours,aircraft_reg,aircraft_type,warranty_type,claim_portal_url
+4077690-901,DFCC-45678,Digital Flight Control Computer,Collins Aerospace,2025-08-15,2027-08-15,800,N12345,PC-12/47E,Standard 2yr/800FH,portal.rockwellcollins.com
+822-1304-002,AHRS-98234,Attitude Heading Reference System,Collins Aerospace,2025-11-22,2027-11-22,800,N12345,PC-12/47E,Standard 2yr/800FH,portal.rockwellcollins.com
+965-1198-003,GPWS-33210,GPWS Mark VIII Computer,Honeywell,2025-01-10,2027-01-10,1000,N67890,PC-12/47E,Extended 2yr/1000FH,aerospace.honeywell.com/warranty
+453-0100,ELT-78001,ELT 406MHz,Artex,2025-06-01,2027-06-01,0,N11223,PC-12/47,Standard 2yr,artex.com/warranty
+4077690-901,DFCC-99001,Digital Flight Control Computer,Collins Aerospace,2023-03-15,2025-03-15,800,N44556,PC-12/47,Standard 2yr/800FH,portal.rockwellcollins.com

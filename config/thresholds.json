@@ -1,0 +1,13 @@
+{
+  "mh_variance_threshold_pct": 20,
+  "price_variance_threshold_pct": 15,
+  "quotation_total_tolerance_pct": 2,
+  "duplicate_similarity_threshold": 0.90,
+  "warranty_max_days": 730,
+  "warranty_max_hours": 800,
+  "labor_rate_default": 125.00,
+  "report_format": "html",
+  "output_dir": "output/audit_reports",
+  "data_dir": "data",
+  "currency_symbol": "$"
+}

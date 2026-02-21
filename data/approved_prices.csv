@@ -1,0 +1,13 @@
+part_number,description,approved_unit_price,currency,vendor,last_updated,po_reference
+4077690-901,Digital Flight Control Computer,28500.00,USD,Collins Aerospace,2025-12-01,PO-2025-0456
+822-1304-002,Attitude Heading Reference System (AHRS),12800.00,USD,Collins Aerospace,2025-12-01,PO-2025-0457
+965-1198-003,GPWS Computer Mark VIII,8900.00,USD,Honeywell,2025-11-15,PO-2025-0390
+453-0100,Emergency Locator Transmitter 406MHz,2100.00,USD,Artex,2025-10-01,PO-2025-0312
+SW-032,Safety Wire 0.032 inch,12.50,USD,Generic,2025-01-01,PO-2025-0001
+BKSHELL-16,Cannon Plug Backshell Size 16,8.75,USD,Amphenol,2025-01-01,PO-2025-0002
+TQSEAL-01,Torque Seal Lacquer,15.00,USD,Generic,2025-01-01,PO-2025-0003
+OIL-MOBIL254,Mobil Jet Oil 254,18.50,USD,ExxonMobil,2025-06-01,PO-2025-0120
+ORING-AS568-120,O-Ring AS568 Size 120,3.25,USD,Parker,2025-01-01,PO-2025-0004
+WIRE-MIL-22759,Wire MIL-W-22759 Per Foot,2.10,USD,Generic,2025-01-01,PO-2025-0005
+SEALANT-PR1422,PR-1422 Sealant Cartridge,45.00,USD,PPG,2025-03-01,PO-2025-0055
+GREASE-MLG81322,Grease MIL-G-81322,22.00,USD,Shell,2025-01-01,PO-2025-0006

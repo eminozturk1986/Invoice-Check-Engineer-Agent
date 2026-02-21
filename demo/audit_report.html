@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Report &mdash; INV-2026-001234</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: #f1f5f9;
+    }
+    .font-mono, code, .mono {
+      font-family: var(--font-mono);
+    }
+    .section-arrow {
+      transition: transform .2s ease;
+      display: inline-block;
+    }
+    .section-arrow.collapsed {
+      transform: rotate(-90deg);
+    }
+    /* Truncate long descriptions, show full on hover */
+    .desc-cell {
+      max-width: 220px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    /* KPI cards: pointer + subtle lift on hover */
+    .kpi-card {
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    @media print {
+      .no-print        { display: none !important; }
+      body             { background: white !important; font-size: 11px; }
+      .section-content { display: block !important; }
+      .page-card       { box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
+      tr               { break-inside: avoid; }
+      .section-block   { break-inside: avoid; page-break-inside: avoid; }
+      thead            { display: table-header-group; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen">
+
+<!-- HEADER -->
+<div style="border-top: 4px solid #ef4444;">
+  <div class="bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <svg class="w-6 h-6 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+        </svg>
+        <div class="min-w-0">
+          <div class="font-bold text-slate-900 text-base leading-tight">Invoice Audit Report</div>
+          <div class="text-xs text-slate-400 mt-0.5 truncate">
+            INV-2026-001234 &nbsp;&middot;&nbsp;
+            Skyline Aviation MRO Work Order: WO-2026-0456 &nbsp;&middot;&nbsp;
+            02/10/2026 &nbsp;&middot;&nbsp;
+            WO: WO-2026-0456
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <span class="text-xs text-slate-400 hidden sm:inline">2026-02-21 10:07</span>
+        <span class="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border bg-red-50 text-red-700 border-red-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+          HIGH
+        </span>
+        <button onclick="window.print()"
+          class="no-print flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200
+                 text-slate-600 text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/>
+          </svg>
+          Print
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="max-w-6xl mx-auto px-6 py-6 space-y-5">
+
+  <!-- HOLD PAYMENT BANNER -->
+  <div class="flex items-start gap-3 rounded-xl px-5 py-4 border"
+       style="background:#fef2f2; border-color:#fca5a5; color:#dc2626;">
+    <span style="color:#dc2626;"><svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+    <div class="flex-1 min-w-0">
+      <div class="font-bold text-sm">HIGH &mdash; Hold payment &mdash; 11 item(s) require engineer review before approval.</div>
+      <div class="text-xs mt-0.5" style="opacity:0.75;">
+        Potential objection: $728.70 (30.7% of invoice total)
+      </div>
+    </div>
+    <div class="text-2xl font-black flex-shrink-0" style="font-family:var(--font-mono);">
+      $728.70
+    </div>
+  </div>
+
+  <!-- HERO: OBJECTION + KPIs -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+    <!-- Potential Objection Card -->
+    <div class="lg:col-span-2 bg-white rounded-xl shadow-sm p-6 page-card"
+         style="border: 1px solid #e2e8f0;">
+      <div class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-1">
+        Potential Objection Breakdown
+      </div>
+      <div class="flex items-end gap-4 mb-5">
+        <div class="text-5xl font-black text-red-600"
+             style="font-family:var(--font-mono);">$728.70</div>
+        <div class="text-sm text-slate-400 mb-1.5 font-medium">
+          30.7% of invoice total
+        </div>
+      </div>
+      <div class="space-y-2.5">
+        
+<div>
+  <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:4px;">
+    <span style="color:#64748b;">Price Overcharge</span>
+    <span style="font-family:var(--font-mono); color:#334155; font-weight:600;">$6.25</span>
+  </div>
+  <div style="width:100%; background:#f1f5f9; border-radius:999px; height:6px;">
+    <div style="background:#ef4444; height:6px; border-radius:999px; width:1.3%; min-width:4px;"></div>
+  </div>
+</div>
+        
+<div>
+  <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:4px;">
+    <span style="color:#64748b;">Duplicate Billing</span>
+    <span style="font-family:var(--font-mono); color:#334155; font-weight:600;">$250.00</span>
+  </div>
+  <div style="width:100%; background:#f1f5f9; border-radius:999px; height:6px;">
+    <div style="background:#f97316; height:6px; border-radius:999px; width:52.9%; min-width:4px;"></div>
+  </div>
+</div>
+        
+<div>
+  <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:4px;">
+    <span style="color:#64748b;">Out-of-Scope Items</span>
+    <span style="font-family:var(--font-mono); color:#334155; font-weight:600;">$472.45</span>
+  </div>
+  <div style="width:100%; background:#f1f5f9; border-radius:999px; height:6px;">
+    <div style="background:#f59e0b; height:6px; border-radius:999px; width:100.0%; min-width:4px;"></div>
+  </div>
+</div>
+        
+<div>
+  <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:4px;">
+    <span style="color:#64748b;">Warranty Recovery</span>
+    <span style="font-family:var(--font-mono); color:#94a3b8;">$0.00</span>
+  </div>
+  <div style="width:100%; background:#f1f5f9; border-radius:999px; height:6px;">
+    <div style="background:#3b82f6; height:6px; border-radius:999px; width:0.0%; "></div>
+  </div>
+</div>
+      </div>
+    </div>
+
+    <!-- Right KPI column -->
+    <div class="space-y-4">
+      <div class="bg-white rounded-xl shadow-sm px-5 py-4 page-card"
+           style="border: 1px solid #e2e8f0;">
+        <div class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-1">
+          Invoice Total
+        </div>
+        <div class="text-3xl font-black text-slate-900"
+             style="font-family:var(--font-mono);">$2,377.45</div>
+        <div class="text-xs text-slate-400 mt-1">ional &middot; Pilatus PC-12/47E</div>
+      </div>
+      <div class="bg-white rounded-xl shadow-sm px-5 py-4 page-card"
+           style="border: 1px solid #e2e8f0; border-left: 4px solid #ef4444;">
+        <div class="text-xs font-semibold uppercase tracking-widest mb-1 text-red-600">
+          Engineer Action
+        </div>
+        <div class="text-2xl font-black text-red-600">11 Flags</div>
+        <div class="text-xs text-slate-500 mt-1 leading-relaxed">Hold payment &mdash; 11 item(s) require engineer review before approval.</div>
+      </div>
+    </div>
+  </div>
+
+  
+<div>
+  <div class="flex items-center justify-between mb-3">
+    <div class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Check Results</div>
+    <button id="toggle-all-btn"
+            onclick="toggleAll()"
+            class="no-print text-xs text-blue-600 hover:text-blue-700 font-medium
+                   px-3 py-1 rounded-lg hover:bg-blue-50 transition-colors">
+      Expand All
+    </button>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+<div class="kpi-card bg-white rounded-xl shadow-sm p-4 page-card"
+     style="border:1px solid #fcd34d;"
+     onclick="scrollToSection('mh')"
+     title="Click to jump to Man-Hour Check section">
+  <div class="flex justify-between items-start mb-3">
+    <span style="color:#d97706;"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+    <span class="text-xs font-semibold px-2 py-0.5 rounded-full"
+          style="background:#fffbeb; color:#d97706; border:1px solid #fcd34d;">Med</span>
+  </div>
+  <div class="text-3xl font-black" style="color:#d97706; font-family:var(--font-mono);">1</div>
+  <div class="text-xs text-slate-400 mt-1 uppercase tracking-wide">Man-Hour Check</div>
+</div>
+<div class="kpi-card bg-white rounded-xl shadow-sm p-4 page-card"
+     style="border:1px solid #fcd34d;"
+     onclick="scrollToSection('price')"
+     title="Click to jump to Material Prices section">
+  <div class="flex justify-between items-start mb-3">
+    <span style="color:#d97706;"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span>
+    <span class="text-xs font-semibold px-2 py-0.5 rounded-full"
+          style="background:#fffbeb; color:#d97706; border:1px solid #fcd34d;">Med</span>
+  </div>
+  <div class="text-3xl font-black" style="color:#d97706; font-family:var(--font-mono);">1</div>
+  <div class="text-xs text-slate-400 mt-1 uppercase tracking-wide">Material Prices</div>
+</div>
+<div class="kpi-card bg-white rounded-xl shadow-sm p-4 page-card"
+     style="border:1px solid #fca5a5;"
+     onclick="scrollToSection('quotation')"
+     title="Click to jump to Quotation Match section">
+  <div class="flex justify-between items-start mb-3">
+    <span style="color:#dc2626;"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+    <span class="text-xs font-semibold px-2 py-0.5 rounded-full"
+          style="background:#fef2f2; color:#dc2626; border:1px solid #fca5a5;">High</span>
+  </div>
+  <div class="text-3xl font-black" style="color:#dc2626; font-family:var(--font-mono);">4</div>
+  <div class="text-xs text-slate-400 mt-1 uppercase tracking-wide">Quotation Match</div>
+</div>
+<div class="kpi-card bg-white rounded-xl shadow-sm p-4 page-card"
+     style="border:1px solid #fca5a5;"
+     onclick="scrollToSection('warranty')"
+     title="Click to jump to Warranty section">
+  <div class="flex justify-between items-start mb-3">
+    <span style="color:#dc2626;"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+    <span class="text-xs font-semibold px-2 py-0.5 rounded-full"
+          style="background:#fef2f2; color:#dc2626; border:1px solid #fca5a5;">High</span>
+  </div>
+  <div class="text-3xl font-black" style="color:#dc2626; font-family:var(--font-mono);">4</div>
+  <div class="text-xs text-slate-400 mt-1 uppercase tracking-wide">Warranty</div>
+</div>
+<div class="kpi-card bg-white rounded-xl shadow-sm p-4 page-card"
+     style="border:1px solid #fcd34d;"
+     onclick="scrollToSection('duplicate')"
+     title="Click to jump to Duplicates section">
+  <div class="flex justify-between items-start mb-3">
+    <span style="color:#d97706;"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+    <span class="text-xs font-semibold px-2 py-0.5 rounded-full"
+          style="background:#fffbeb; color:#d97706; border:1px solid #fcd34d;">Med</span>
+  </div>
+  <div class="text-3xl font-black" style="color:#d97706; font-family:var(--font-mono);">1</div>
+  <div class="text-xs text-slate-400 mt-1 uppercase tracking-wide">Duplicates</div>
+</div></div>
+  <p class="text-xs text-slate-400 mt-2 no-print">Click a card to jump to that section.</p>
+</div>
+
+<div id="mh-card" class="bg-white rounded-xl shadow-sm overflow-hidden section-block page-card"
+     style="border-top:1px solid #e2e8f0; border-right:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; border-left:4px solid #fbbf24;">
+  <div class="flex items-center justify-between px-5 py-3.5 cursor-pointer
+              hover:bg-slate-50 transition-colors select-none"
+       onclick="toggleSection('mh')">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#fbbf24;"></span>
+      <span class="font-semibold text-slate-800 text-sm">Man-Hour Discrepancy Check</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background:#fffbeb; color:#d97706; border:1px solid #fcd34d;">1 Flag</span>
+      <span id="mh-arrow" class="section-arrow text-slate-400 text-xs collapsed">&#9660;</span>
+    </div>
+  </div>
+  <div id="mh-body" class="section-content border-t border-slate-100 px-5 py-4"
+       style="display:none;">
+    <p class="text-xs text-slate-400 mb-3">Threshold: &gt;20% above historical average</p>
+<div class="overflow-x-auto rounded-lg border border-slate-200">
+  <table class="w-full" style="font-family:var(--font-sans);">
+    <thead><tr><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">#</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Task</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Description</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Invoiced</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Hist. Avg</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Variance</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Status</th></tr></thead>
+    <tbody><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100">1</td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs font-semibold text-slate-700">R&R-DFCC</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="desc-cell text-slate-500" title="Remove and Replace Digital Flight Control Computer">Remove and Replace Digital Flight Control Computer</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono">6.0h</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-slate-400">4.4h</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono" style="color:#dc2626;font-weight:600;">+35.7%</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span style="background:#fef2f2;color:#dc2626;border:1px solid #fca5a5;padding:2px 8px;border-radius:4px;font-size:0.72rem;font-weight:700;">Flag</span></td></tr><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100">2</td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs font-semibold text-slate-700">R&R-AHRS</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="desc-cell text-slate-500" title="Remove and Replace AHRS Unit">Remove and Replace AHRS Unit</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono">2.5h</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-slate-400">2.3h</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono" style="color:#64748b;">+8.7%</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span style="background:#f0fdf4;color:#16a34a;border:1px solid #86efac;padding:2px 8px;border-radius:4px;font-size:0.72rem;">OK</span></td></tr><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100">3</td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs font-semibold text-slate-700">FUNC-TEST</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="desc-cell text-slate-500" title="System functional test and ground run">System functional test and ground run</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono">1.5h</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-slate-400">1.5h</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono" style="color:#64748b;">+0.0%</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span style="background:#f0fdf4;color:#16a34a;border:1px solid #86efac;padding:2px 8px;border-radius:4px;font-size:0.72rem;">OK</span></td></tr><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100">4</td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs font-semibold text-slate-700">INSP-NDT</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="desc-cell text-slate-500" title="NDT Inspection - Landing Gear Attach Points">NDT Inspection - Landing Gear Attach Points</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono">3.5h</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-slate-400">3.2h</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono" style="color:#64748b;">+7.7%</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span style="background:#f0fdf4;color:#16a34a;border:1px solid #86efac;padding:2px 8px;border-radius:4px;font-size:0.72rem;">OK</span></td></tr><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700">5</td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="font-mono text-xs font-semibold text-slate-700">R&R-DFCC</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="desc-cell text-slate-500" title="Remove/Replace DFCC - Additional troubleshooting">Remove/Replace DFCC - Additional troubleshooting</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="font-mono">2.0h</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="font-mono text-slate-400">4.4h</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="font-mono" style="color:#3b82f6;">-54.8%</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span style="background:#eff6ff;color:#3b82f6;border:1px solid #bfdbfe;padding:2px 8px;border-radius:4px;font-size:0.72rem;">Info</span></td></tr></tbody>
+  </table>
+</div>
+<div class="mt-3 bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+  <div class="text-xs font-semibold text-red-600 uppercase tracking-wide mb-1.5">Action Required</div>
+  <ul class="space-y-1 text-sm text-slate-700"><li><span class="font-semibold text-red-600">Line 1 (R&R-DFCC)</span> &mdash; Request detailed labor breakdown from MRO</li></ul>
+</div>
+  </div>
+</div>
+
+<div id="price-card" class="bg-white rounded-xl shadow-sm overflow-hidden section-block page-card"
+     style="border-top:1px solid #e2e8f0; border-right:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; border-left:4px solid #fbbf24;">
+  <div class="flex items-center justify-between px-5 py-3.5 cursor-pointer
+              hover:bg-slate-50 transition-colors select-none"
+       onclick="toggleSection('price')">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#fbbf24;"></span>
+      <span class="font-semibold text-slate-800 text-sm">Material Price Check</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background:#fffbeb; color:#d97706; border:1px solid #fcd34d;">1 Flag</span>
+      <span id="price-arrow" class="section-arrow text-slate-400 text-xs collapsed">&#9660;</span>
+    </div>
+  </div>
+  <div id="price-body" class="section-content border-t border-slate-100 px-5 py-4"
+       style="display:none;">
+    <p class="text-xs text-slate-400 mb-3">Threshold: &gt;15% above approved price</p>
+<div class="overflow-x-auto rounded-lg border border-slate-200">
+  <table class="w-full" style="font-family:var(--font-sans);">
+    <thead><tr><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">#</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Part No.</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Description</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Invoiced</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Approved</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Variance</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Status</th></tr></thead>
+    <tbody><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100">1</td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs font-semibold text-slate-700">SW-032</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="desc-cell text-slate-500" title="Safety Wire (0.032 inch)">Safety Wire (0.032 inch)</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono">$18.75</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-slate-400">$12.50</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono" style="color:#dc2626;font-weight:600;">+50.0%</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span style="background:#fef2f2;color:#dc2626;border:1px solid #fca5a5;padding:2px 8px;border-radius:4px;font-size:0.72rem;font-weight:700;">Flag</span></td></tr><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100">2</td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs font-semibold text-slate-700">BKSHELL-16</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="desc-cell text-slate-500" title="Cannon Plug Backshells Size 16">Cannon Plug Backshells Size 16</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono">$8.75</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-slate-400">$8.75</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono" style="color:#64748b;">+0.0%</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span style="background:#f0fdf4;color:#16a34a;border:1px solid #86efac;padding:2px 8px;border-radius:4px;font-size:0.72rem;">OK</span></td></tr><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100">3</td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs font-semibold text-slate-700">TQSEAL-01</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="desc-cell text-slate-500" title="Torque Seal Lacquer">Torque Seal Lacquer</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono">$15.00</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-slate-400">$15.00</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono" style="color:#64748b;">+0.0%</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span style="background:#f0fdf4;color:#16a34a;border:1px solid #86efac;padding:2px 8px;border-radius:4px;font-size:0.72rem;">OK</span></td></tr><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100">4</td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs font-semibold text-slate-700">ORING-AS568-120</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="desc-cell text-slate-500" title="O-Ring AS568 Size 120">O-Ring AS568 Size 120</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono">$3.25</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-slate-400">$3.25</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono" style="color:#64748b;">+0.0%</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span style="background:#f0fdf4;color:#16a34a;border:1px solid #86efac;padding:2px 8px;border-radius:4px;font-size:0.72rem;">OK</span></td></tr><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700">5</td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="font-mono text-xs font-semibold text-slate-700">WIRE-MIL-22759</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="desc-cell text-slate-500" title="Wire MIL-W-22759 (12 feet)">Wire MIL-W-22759 (12 feet)</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="font-mono">$2.10</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="font-mono text-slate-400">$2.10</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="font-mono" style="color:#64748b;">+0.0%</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span style="background:#f0fdf4;color:#16a34a;border:1px solid #86efac;padding:2px 8px;border-radius:4px;font-size:0.72rem;">OK</span></td></tr></tbody>
+  </table>
+</div>
+<div class="mt-3 flex justify-between items-center bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+  <span class="text-sm text-red-600 font-semibold">Total Overcharge</span>
+  <span class="text-xl font-black text-red-600 font-mono">$6.25</span>
+</div>
+  </div>
+</div>
+
+<div id="quotation-card" class="bg-white rounded-xl shadow-sm overflow-hidden section-block page-card"
+     style="border-top:1px solid #e2e8f0; border-right:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; border-left:4px solid #f87171;">
+  <div class="flex items-center justify-between px-5 py-3.5 cursor-pointer
+              hover:bg-slate-50 transition-colors select-none"
+       onclick="toggleSection('quotation')">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#f87171;"></span>
+      <span class="font-semibold text-slate-800 text-sm">Quotation vs Invoice Comparison</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background:#fef2f2; color:#dc2626; border:1px solid #fca5a5;">4 Flags</span>
+      <span id="quotation-arrow" class="section-arrow text-slate-400 text-xs collapsed">&#9660;</span>
+    </div>
+  </div>
+  <div id="quotation-body" class="section-content border-t border-slate-100 px-5 py-4"
+       style="display:none;">
+    
+<div class="grid grid-cols-3 gap-3 mb-4">
+  <div class="bg-blue-50 border border-blue-100 rounded-lg p-3 text-center">
+    <div class="text-xs text-slate-400 mb-1">Quotation Total</div>
+    <div class="text-xl font-black text-blue-700 font-mono">$1,383.38</div>
+  </div>
+  <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-center">
+    <div class="text-xs text-slate-400 mb-1">Invoice Total</div>
+    <div class="text-xl font-black text-slate-800 font-mono">$2,377.45</div>
+  </div>
+  <div class="bg-white border border-slate-200 rounded-lg p-3 text-center">
+    <div class="text-xs text-slate-400 mb-1">Variance</div>
+    <div class="text-xl font-black text-red-600 font-mono">+71.9%</div>
+    <div class="text-xs text-red-600 font-mono">$994.07</div>
+  </div>
+</div><p class="text-xs text-slate-400 mb-2">Labor line comparison</p>
+<div class="overflow-x-auto rounded-lg border border-slate-200">
+  <table class="w-full" style="font-family:var(--font-sans);">
+    <thead><tr><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Task</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Invoice</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Quotation</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Variance</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Status</th></tr></thead>
+    <tbody><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs font-semibold text-slate-700">R&R-DFCC</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono">$750.00</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-slate-400">$562.50</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono" style="color:#dc2626;">$187.50</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span style="background:#fef2f2;color:#dc2626;border:1px solid #fca5a5;padding:2px 8px;border-radius:4px;font-size:0.72rem;font-weight:700;">Overcharged</span></td></tr><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs font-semibold text-slate-700">R&R-AHRS</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono">$312.50</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-slate-400">$312.50</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono" style="color:#16a34a;">$0.00</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span style="background:#f0fdf4;color:#16a34a;border:1px solid #86efac;padding:2px 8px;border-radius:4px;font-size:0.72rem;">Match</span></td></tr><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs font-semibold text-slate-700">FUNC-TEST</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono">$187.50</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-slate-400">$187.50</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono" style="color:#16a34a;">$0.00</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span style="background:#f0fdf4;color:#16a34a;border:1px solid #86efac;padding:2px 8px;border-radius:4px;font-size:0.72rem;">Match</span></td></tr><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs font-semibold text-slate-700">INSP-NDT</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono">$437.50</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-slate-400">N/A</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono" style="color:#16a34a;">$0.00</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span style="background:#fffbeb;color:#d97706;border:1px solid #fcd34d;padding:2px 8px;border-radius:4px;font-size:0.72rem;font-weight:700;">Out of Scope</span></td></tr><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="font-mono text-xs font-semibold text-slate-700">R&R-DFCC</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="font-mono">$250.00</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="font-mono text-slate-400">$562.50</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="font-mono" style="color:#3b82f6;">$-312.50</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span style="background:#eff6ff;color:#3b82f6;border:1px solid #bfdbfe;padding:2px 8px;border-radius:4px;font-size:0.72rem;">Undercharged</span></td></tr></tbody>
+  </table>
+</div>
+<div class="mt-3 border border-amber-200 bg-amber-50 rounded-lg px-4 py-3">
+  <div class="text-xs font-semibold text-amber-600 uppercase tracking-wide mb-2">
+    Out-of-Scope Items
+  </div>
+  <div class="flex justify-between py-2 border-b border-slate-100 last:border-0 text-sm"><span class="text-slate-600">NDT Inspection - Landing Gear Attach Points</span><span class="font-semibold text-amber-600 font-mono">$437.50</span></div><div class="flex justify-between py-2 border-b border-slate-100 last:border-0 text-sm"><span class="text-slate-600">O-Ring AS568 Size 120</span><span class="font-semibold text-amber-600 font-mono">$9.75</span></div><div class="flex justify-between py-2 border-b border-slate-100 last:border-0 text-sm"><span class="text-slate-600">Wire MIL-W-22759 (12 feet)</span><span class="font-semibold text-amber-600 font-mono">$25.20</span></div>
+  <p class="text-xs text-slate-400 mt-2">Verify authorization and additional work orders.</p>
+</div>
+  </div>
+</div>
+
+<div id="warranty-card" class="bg-white rounded-xl shadow-sm overflow-hidden section-block page-card"
+     style="border-top:1px solid #e2e8f0; border-right:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; border-left:4px solid #f87171;">
+  <div class="flex items-center justify-between px-5 py-3.5 cursor-pointer
+              hover:bg-slate-50 transition-colors select-none"
+       onclick="toggleSection('warranty')">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#f87171;"></span>
+      <span class="font-semibold text-slate-800 text-sm">Warranty Item Detection</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background:#fef2f2; color:#dc2626; border:1px solid #fca5a5;">4 Flags</span>
+      <span id="warranty-arrow" class="section-arrow text-slate-400 text-xs collapsed">&#9660;</span>
+    </div>
+  </div>
+  <div id="warranty-body" class="section-content border-t border-slate-100 px-5 py-4"
+       style="display:none;">
+    
+<div class="overflow-x-auto rounded-lg border border-slate-200">
+  <table class="w-full" style="font-family:var(--font-sans);">
+    <thead><tr><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Part No.</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Serial No.</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Vendor</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Expiry</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Days Left</th><th class="bg-slate-50 text-slate-500 text-[0.68rem] font-semibold tracking-[0.06em] uppercase py-2.5 px-4 text-left border-b border-slate-200">Amount</th></tr></thead>
+    <tbody><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs text-slate-700">4077690-901</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs text-slate-400">DFCC-45678</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="text-slate-600">Collins Aerospace</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-slate-400 text-xs">2027-08-15</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono" style="color:#d97706;">540d</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono">$0.00</span></td></tr><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs text-slate-700">4077690-901</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs text-slate-400">DFCC-12340</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="text-slate-600">Collins Aerospace</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-slate-400 text-xs">2027-08-15</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono" style="color:#d97706;">540d</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono">$0.00</span></td></tr><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs text-slate-700">822-1304-002</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-xs text-slate-400">AHRS-98234</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="text-slate-600">Collins Aerospace</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono text-slate-400 text-xs">2027-11-22</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono" style="color:#d97706;">639d</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700 border-b border-slate-100"><span class="font-mono">$0.00</span></td></tr><tr class="hover:bg-slate-50/60"><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="font-mono text-xs text-slate-700">822-1304-002</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="font-mono text-xs text-slate-400">AHRS-55001</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="text-slate-600">Collins Aerospace</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="font-mono text-slate-400 text-xs">2027-11-22</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="font-mono" style="color:#d97706;">639d</span></td><td class="py-2.5 px-4 text-[0.82rem] text-slate-700"><span class="font-mono">$0.00</span></td></tr></tbody>
+  </table>
+</div>
+
+<div class="mt-2 mb-1 flex items-start gap-2 text-xs text-slate-500">
+  <svg class="w-3.5 h-3.5 flex-shrink-0 mt-0.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+  <span>Amounts show <strong>$0.00</strong> because these parts were repaired under warranty &mdash;
+  the MRO should not be charging for them. File warranty claims with the vendors listed above
+  to recover costs if billed.</span>
+</div>
+<div class="mt-3 flex justify-between items-center bg-blue-50 border border-blue-200 rounded-lg px-4 py-3">
+  <div>
+    <div class="text-sm font-semibold text-blue-700">Potential Warranty Recovery</div>
+    <div class="text-xs text-slate-500 mt-0.5">
+      Contact vendors and file warranty claims before approving payment.
+    </div>
+  </div>
+  <div class="text-2xl font-black text-blue-600 font-mono">$0.00</div>
+</div>
+  </div>
+</div>
+
+<div id="duplicate-card" class="bg-white rounded-xl shadow-sm overflow-hidden section-block page-card"
+     style="border-top:1px solid #e2e8f0; border-right:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; border-left:4px solid #fbbf24;">
+  <div class="flex items-center justify-between px-5 py-3.5 cursor-pointer
+              hover:bg-slate-50 transition-colors select-none"
+       onclick="toggleSection('duplicate')">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#fbbf24;"></span>
+      <span class="font-semibold text-slate-800 text-sm">Duplicate Line Item Detection</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background:#fffbeb; color:#d97706; border:1px solid #fcd34d;">1 Flag</span>
+      <span id="duplicate-arrow" class="section-arrow text-slate-400 text-xs collapsed">&#9660;</span>
+    </div>
+  </div>
+  <div id="duplicate-body" class="section-content border-t border-slate-100 px-5 py-4"
+       style="display:none;">
+    
+<div class="border border-slate-200 rounded-lg overflow-hidden mb-3">
+  <div class="bg-slate-50 px-4 py-2 flex justify-between items-center border-b border-slate-200">
+    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+      Pair #1 &mdash; Exact Key
+    </span>
+    <span style="background:#fef2f2;color:#dc2626;border:1px solid #fca5a5;
+                 font-size:0.72rem;font-weight:700;padding:2px 8px;border-radius:4px;">100% match</span>
+  </div>
+  <div class="px-4 py-3 space-y-2">
+    <div class="flex items-center gap-2 text-sm">
+      <span class="bg-slate-100 text-slate-500 text-xs px-2 py-0.5 rounded font-mono flex-shrink-0">L1</span>
+      <span class="text-slate-600 min-w-0 truncate">[labor] <strong>R&R-DFCC</strong> &mdash; Remove and Replace Digital Flight Control Computer</span>
+      <span class="ml-auto font-mono font-semibold flex-shrink-0">$750.00</span>
+    </div>
+    <div class="flex items-center gap-2 text-sm">
+      <span class="bg-slate-100 text-slate-500 text-xs px-2 py-0.5 rounded font-mono flex-shrink-0">L5</span>
+      <span class="text-slate-600 min-w-0 truncate">[labor] <strong>R&R-DFCC</strong> &mdash; Remove/Replace DFCC - Additional troubleshooting</span>
+      <span class="ml-auto font-mono font-semibold flex-shrink-0">$250.00</span>
+    </div>
+    <div class="flex justify-between pt-2 border-t border-slate-100 text-xs">
+      <span class="text-slate-400">Combined amount</span>
+      <span class="font-bold font-mono" style="color:#dc2626;">$1,000.00</span>
+    </div>
+  </div>
+</div>
+<div class="flex justify-between items-center bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+  <span class="text-sm font-semibold text-red-600">Potential Double-Billing</span>
+  <span class="text-xl font-black text-red-600 font-mono">$250.00</span>
+</div>
+  </div>
+</div>
+
+  <!-- FOOTER -->
+  <div class="bg-white rounded-xl border border-slate-200 px-6 py-4
+              text-xs text-slate-400 flex flex-wrap justify-between items-center gap-2">
+    <span>
+      Automated audit &mdash; all flagged items require engineer verification before payment.
+      Final approval is the responsibility of authorized CAMO/finance personnel.
+    </span>
+    <span class="whitespace-nowrap text-slate-300" style="font-family:var(--font-mono);">
+      Generated 2026-02-21 10:07:29 &nbsp;&middot;&nbsp;
+      Invoice Check Engineer v1.0
+    </span>
+  </div>
+
+</div>
+
+<script>
+  function toggleSection(id) {
+    const body  = document.getElementById(id + '-body');
+    const arrow = document.getElementById(id + '-arrow');
+    const open  = body.style.display !== 'none';
+    body.style.display = open ? 'none' : 'block';
+    if (open) arrow.classList.add('collapsed');
+    else      arrow.classList.remove('collapsed');
+    updateToggleBtn();
+  }
+
+  function toggleAll() {
+    const sections = ['mh','price','quotation','warranty','duplicate'];
+    const anyOpen = sections.some(id => {
+      const b = document.getElementById(id + '-body');
+      return b && b.style.display !== 'none';
+    });
+    sections.forEach(id => {
+      const body  = document.getElementById(id + '-body');
+      const arrow = document.getElementById(id + '-arrow');
+      if (!body) return;
+      if (anyOpen) {
+        body.style.display = 'none';
+        arrow && arrow.classList.add('collapsed');
+      } else {
+        body.style.display = 'block';
+        arrow && arrow.classList.remove('collapsed');
+      }
+    });
+    updateToggleBtn();
+  }
+
+  function scrollToSection(id) {
+    const body  = document.getElementById(id + '-body');
+    const card  = document.getElementById(id + '-card');
+    const arrow = document.getElementById(id + '-arrow');
+    if (body && body.style.display === 'none') {
+      body.style.display = 'block';
+      arrow && arrow.classList.remove('collapsed');
+      updateToggleBtn();
+    }
+    card && card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function updateToggleBtn() {
+    const btn = document.getElementById('toggle-all-btn');
+    if (!btn) return;
+    const sections = ['mh','price','quotation','warranty','duplicate'];
+    const anyOpen = sections.some(id => {
+      const b = document.getElementById(id + '-body');
+      return b && b.style.display !== 'none';
+    });
+    btn.textContent = anyOpen ? 'Collapse All' : 'Expand All';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+{
+  "quotation_number": "QUO-2026-0001",
+  "quotation_date": "2026-01-25",
+  "valid_until": "2026-02-25",
+  "vendor": "Skyline Aviation MRO",
+  "vendor_address": "1200 Airport Blvd, Hangar 7, Phoenix AZ 85034",
+  "customer": "Regional Air Services LLC",
+  "customer_address": "500 Corporate Drive, Suite 300, Denver CO 80202",
+  "aircraft_reg": "N12345",
+  "aircraft_type": "Pilatus PC-12/47E",
+  "aircraft_msn": "1842",
+  "work_scope": "DFCC and AHRS removal, replacement, and functional test per MEL rectification",
+  "work_order": "WO-2026-0456",
+  "labor_lines": [
+    {
+      "line": 1,
+      "task_code": "R&R-DFCC",
+      "description": "Remove and Replace Digital Flight Control Computer",
+      "ata_chapter": "22",
+      "estimated_hours": 4.5,
+      "rate": 125.00,
+      "total": 562.50
+    },
+    {
+      "line": 2,
+      "task_code": "R&R-AHRS",
+      "description": "Remove and Replace AHRS Unit",
+      "ata_chapter": "34",
+      "estimated_hours": 2.5,
+      "rate": 125.00,
+      "total": 312.50
+    },
+    {
+      "line": 3,
+      "task_code": "FUNC-TEST",
+      "description": "System functional test and ground run",
+      "ata_chapter": "05",
+      "estimated_hours": 1.5,
+      "rate": 125.00,
+      "total": 187.50
+    }
+  ],
+  "material_lines": [
+    {
+      "line": 4,
+      "part_number": "SW-032",
+      "description": "Safety Wire (0.032 inch)",
+      "quantity": 1,
+      "unit_price": 12.50,
+      "total": 12.50
+    },
+    {
+      "line": 5,
+      "part_number": "BKSHELL-16",
+      "description": "Cannon Plug Backshells Size 16",
+      "quantity": 4,
+      "unit_price": 8.75,
+      "total": 35.00
+    },
+    {
+      "line": 6,
+      "part_number": "TQSEAL-01",
+      "description": "Torque Seal Lacquer",
+      "quantity": 1,
+      "unit_price": 15.00,
+      "total": 15.00
+    }
+  ],
+  "labor_subtotal": 1062.50,
+  "material_subtotal": 62.50,
+  "freight_estimate": 150.00,
+  "subtotal": 1275.00,
+  "tax_rate": 0.085,
+  "tax_estimate": 108.38,
+  "grand_total_estimate": 1383.38,
+  "notes": "Exchange units quoted for DFCC and AHRS. Actual freight may vary. Tax estimate based on AZ state rate.",
+  "payment_terms": "Net 30 days",
+  "validity": "30 days from quotation date"
+}

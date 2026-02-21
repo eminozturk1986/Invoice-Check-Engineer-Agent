@@ -1,0 +1,18 @@
+task_code,description,vendor,aircraft_type,hours,invoice_number,invoice_date
+R&R-DFCC,Remove and Replace Digital Flight Control Computer,Skyline Aviation MRO,PC-12/47E,4.5,INV-2025-000891,2025-06-15
+R&R-DFCC,Remove and Replace Digital Flight Control Computer,Alpine MRO Services,PC-12/47E,4.0,INV-2025-000234,2025-03-22
+R&R-DFCC,Remove and Replace DFCC,Skyline Aviation MRO,PC-12/47,5.0,INV-2025-001002,2025-08-10
+R&R-DFCC,Remove and Replace DFCC Unit,Alpine MRO Services,PC-12/47E,4.2,INV-2025-001450,2025-11-05
+R&R-AHRS,Remove and Replace AHRS Unit,Skyline Aviation MRO,PC-12/47E,2.5,INV-2025-000891,2025-06-15
+R&R-AHRS,Remove and Replace AHRS,Alpine MRO Services,PC-12/47E,2.0,INV-2025-000567,2025-05-01
+R&R-AHRS,R&R AHRS,Skyline Aviation MRO,PC-12/47,2.5,INV-2024-002345,2024-11-20
+R&R-AHRS,Remove and Replace Attitude Heading Reference System,Alpine MRO Services,PC-12/47E,2.2,INV-2025-001300,2025-10-20
+FUNC-TEST,System functional test and ground run,Skyline Aviation MRO,PC-12/47E,1.5,INV-2025-000891,2025-06-15
+FUNC-TEST,Functional test post-maintenance,Alpine MRO Services,PC-12/47E,1.0,INV-2025-000234,2025-03-22
+FUNC-TEST,System functional test,Skyline Aviation MRO,PC-12/47,2.0,INV-2025-001002,2025-08-10
+INSP-NDT,NDT Inspection - Landing Gear,Skyline Aviation MRO,PC-12/47E,3.0,INV-2025-001100,2025-09-05
+INSP-NDT,Non-Destructive Testing LG,Alpine MRO Services,PC-12/47E,3.5,INV-2025-000800,2025-07-12
+R&R-GPWS,Remove and Replace GPWS Computer,Skyline Aviation MRO,PC-12/47E,3.0,INV-2025-001200,2025-10-01
+R&R-GPWS,R&R GPWS,Alpine MRO Services,PC-12/47,2.5,INV-2024-002100,2024-10-15
+R&R-ELT,Remove and Replace ELT,Skyline Aviation MRO,PC-12/47E,1.0,INV-2025-001300,2025-10-20
+R&R-ELT,R&R Emergency Locator Transmitter,Alpine MRO Services,PC-12/47E,1.5,INV-2025-000900,2025-07-30
