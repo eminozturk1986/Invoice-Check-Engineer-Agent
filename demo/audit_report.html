@@ -45,12 +45,22 @@
     }
     @media print {
       .no-print        { display: none !important; }
-      body             { background: white !important; font-size: 11px; }
+      body             { background: white !important; font-size: 10px; }
       .section-content { display: block !important; }
       .page-card       { box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
       tr               { break-inside: avoid; }
       .section-block   { break-inside: avoid; page-break-inside: avoid; }
       thead            { display: table-header-group; }
+      /* Fix: prevent overflow-x-auto from clipping table columns in print */
+      .overflow-x-auto { overflow: visible !important; }
+      table            { font-size: 8.5px !important; width: 100% !important; }
+      th               { padding: 3px 5px !important; font-size: 7.5px !important; white-space: normal !important; }
+      td               { padding: 3px 5px !important; }
+      /* Fix: show full description text in print instead of truncating with ellipsis */
+      .desc-cell       { max-width: none !important; white-space: normal !important;
+                         overflow: visible !important; text-overflow: clip !important;
+                         word-break: break-word; }
+      @page            { margin: 1.2cm 1cm; }
     }
   </style>
 </head>
